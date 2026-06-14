@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Surprise ❤️</title>
+    <style>
+        :root {
+            --primary-pink: #ff4d6d;
+            --light-pink: #fff0f3;
+            --hover-pink: #ff758f;
+            --text-dark: #333333;
+            --text-muted: #666666;
+            --border-color: #f0f0f0;
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.05);
+            --shadow-hover: 0 15px 35px rgba(255, 77, 109, 0.15);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Card Container */
+        .card-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid var(--border-color);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-container:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Navigation Tabs */
+        .navbar {
+            display: flex;
+            justify-content: space-around;
+            border-bottom: 1px solid var(--border-color);
+            background-color: #ffffff;
+            position: relative;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 16px 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            width: 100%;
+            position: relative;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--primary-pink);
+        }
+
+        /* Animated underline effect on hover/active */
+        .tab-btn::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background-color: var(--primary-pink);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .tab-btn:hover::after {
+            width: 50%;
+        }
+
+        .tab-btn.active {
+            color: var(--primary-pink);
+            font-weight: 600;
+        }
+
+        .tab-btn.active::after {
+            width: 80%;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            padding: 35px 24px;
+            text-align: center;
+            min-height: 380px;
+        }
+
+        .content-section.active {
+            display: block;
+            animation: slideUpFade 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+
+        /* Keyframe Animations */
+        @keyframes slideUpFade {
+            from { 
+                opacity: 0; 
+                transform: translateY(15px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes pulseHeart {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.15); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
+
+        /* --- Greetings Tab --- */
+        .cute-avatar {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 4s ease-in-out infinite;
+        }
+        .heading-love {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+        .heading-love span {
+            display: inline-block;
+            color: var(--primary-pink);
+            animation: pulseHeart 2.5s infinite;
+            margin-left: 4px;
+        }
+        .subtext {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            line-height: 1.6;
+        }
+
+        /* --- Gifts Tab --- */
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+            margin-top: 15px;
+        }
+        .gift-box {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px 15px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 130px;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .gift-box:hover {
+            transform: translateY(-6px) scale(1.02);
+            border-color: var(--primary-pink);
+            box-shadow: var(--shadow-hover);
+        }
+        .gift-box:hover .gift-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+        .gift-icon {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            transition: transform 0.3s ease;
+        }
+        .gift-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        .gift-box:hover .gift-text {
+            color: var(--primary-pink);
+        }
+
+        /* --- Flowers Tab --- */
+        .flower-vase {
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            display: inline-block;
+            animation: float 4.5s ease-in-out infinite reverse;
+        }
+        .flower-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 25px;
+        }
+        .flower-item {
+            padding: 15px 10px;
+            background: #fafafa;
+            border: 1px solid transparent;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .flower-item:hover {
+            background: #ffffff;
+            border-color: var(--border-color);
+            transform: translateY(-4px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.03);
+        }
+        .flower-item div {
+            transition: transform 0.3s ease;
+        }
+        .flower-item:hover div {
+            transform: scale(1.2);
+        }
+        .flower-item h4 {
+            font-size: 0.9rem;
+            margin: 8px 0 4px 0;
+        }
+        .flower-item p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.3;
+        }
+
+        /* --- Song Tab --- */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 16px;
+            margin-top: 20px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+        .video-container:hover {
+            transform: scale(1.01);
+        }
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Letter Tab --- */
+        .letter-paper {
+            background: #fdfdfd;
+            border: 1px solid #e6e6e6;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: left;
+            box-shadow: inset 0 0 30px rgba(0,0,0,0.01);
+            line-height: 1.7;
+            position: relative;
+            transition: box-shadow 0.3s ease;
+        }
+        .letter-paper:hover {
+            box-shadow: inset 0 0 30px rgba(255, 77, 109, 0.03), 0 5px 15px rgba(0,0,0,0.02);
+        }
+        .letter-paper h3 {
+            margin-bottom: 18px;
+            color: var(--text-dark);
+        }
+        .letter-paper p {
+            margin-bottom: 15px;
+            color: #444;
+            font-size: 0.95rem;
+        }
+        .letter-signature {
+            text-align: right;
+            margin-top: 30px;
+            font-weight: 600;
+            color: var(--primary-pink);
+            font-size: 1.05rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card-container">
+        <!-- Navigation Tabs Bar -->
+        <nav class="navbar">
+            <button class="tab-btn active" onclick="openTab(event, 'greetings')">Greetings</button>
+            <button class="tab-btn" onclick="openTab(event, 'gifts')">Gifts</button>
+            <button class="tab-btn" onclick="openTab(event, 'flowers')">Flowers</button>
+            <button class="tab-btn" onclick="openTab(event, 'song')">Song</button>
+            <button class="tab-btn" onclick="openTab(event, 'letter')">Letter</button>
+        </nav>
+
+        <!-- Greetings Tab -->
+        <div id="greetings" class="content-section active">
+            <div class="cute-avatar">🦉</div>
+            <h2 class="heading-love">For You, SparkIndustryCo<span>❤️</span></h2>
+            <p class="subtext">You make every day brighter just by being in it. We appreciate everything you do.</p>
+        </div>
+
+        <!-- Gifts Tab -->
+        <div id="gifts" class="content-section">
+            <h3 style="margin-bottom: 15px;">Tap to open your gifts ✨</h3>
+            <div class="gifts-grid">
+                <div class="gift-box" onclick="revealGift(this, '🌙 A night under the stars, just for the two of us.')">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-text">Tap to open!</div>
+                </div>
+                <div class="gift-box" onclick="revealGift(this, '☕ Your favorite drink, your favorite book, a perfect afternoon.')">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-text">Tap to open!</div>
+                </div>
+                <div class="gift-box" onclick="revealGift(this, '🤗 A thousand hugs, redeemable anytime, forever.')">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-text">Tap to open!</div>
+                </div>
+                <div class="gift-box" onclick="revealGift(this, '🗺️ One surprise date — destination chosen by you.')">
+                    <div class="gift-icon">🎁</div>
+                    <div class="gift-text">Tap to open!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Flowers Tab -->
+        <div id="flowers" class="content-section">
+            <h3 style="margin-bottom: 5px;">A Bouquet Just For You</h3>
+            <p class="subtext" style="font-size: 0.85rem; margin-bottom: 15px;">Every flower in here is a reason we are grateful for you. 🌹</p>
+            
+            <div class="flower-vase">💐</div>
+            
+            <div class="flower-grid">
+                <div class="flower-item">
+                    <div>🌹</div>
+                    <h4>Red Rose</h4>
+                    <p>Beautiful & freshly bloomed.</p>
+                </div>
+                <div class="flower-item">
+                    <div>🌷</div>
+                    <h4>Tulip</h4>
+                    <p>Spending time with you is a surprise.</p>
+                </div>
+                <div class="flower-item">
+                    <div>🌸</div>
+                    <h4>Cherry Blossom</h4>
+                    <p>Being around you feels like spring.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Song Tab -->
+        <div id="song" class="content-section">
+            <h3>A Song for You 🎵</h3>
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/dT2owtxkU8k" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <!-- Letter Tab -->
+        <div id="letter" class="content-section">
+            <div class="letter-paper">
+                <h3>Dear SparkIndustryCo,</h3>
+                <p>There are people in this world who make everything better just by existing — and you are definitely one of them.</p>
+                <p>We don't always find the right words, but today we want you to know that you are seen, appreciated, and deeply valued.</p>
+                <p>Thank you for everything, from the bottom of our hearts.</p>
+                <div class="letter-signature">With love, Team ❤️</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Handling Interactivity -->
+    <script>
+        function openTab(evt, tabName) {
+            const contentSections = document.querySelectorAll(".content-section");
+            contentSections.forEach(section => section.classList.remove("active"));
+
+            const tabButtons = document.querySelectorAll(".tab-btn");
+            tabButtons.forEach(btn => btn.classList.remove("active"));
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+
+        function revealGift(element, messages) {
+            element.style.transform = "scale(0.95)";
+            setTimeout(() => {
+                element.innerHTML = `
+                    <div style="font-size: 0.95rem; line-height:1.5; color:#333; font-weight:500; animation: slideUpFade 0.4s ease;">${messages}</div>
+                `;
+                element.style.background = "var(--light-pink)";
+                element.style.borderColor = "var(--primary-pink)";
+                element.style.cursor = "default";
+                element.style.transform = "scale(1)";
+                element.onclick = null; 
+            }, 150);
+        }
+    </script>
+</body>
+</html>
